@@ -1,0 +1,135 @@
+/* =============================================================================
+   FILE: styles.css
+
+   WHAT THIS FILE DOES:
+   Provides the visual look (colors, spacing, fonts) for popup.html - the
+   small window that appears when the user clicks the extension icon.
+
+   WHY IT EXISTS:
+   Manifest V3 (for security reasons) does not allow inline <style> tags
+   or style="..." attributes that contain JavaScript-like content easily,
+   and it's simply good practice to keep structure (HTML), presentation
+   (CSS), and behavior (JS) in separate files.
+
+   HOW IT INTERACTS WITH OTHER FILES:
+   - popup.html: links to this file with <link rel="stylesheet" href="styles.css">
+   ============================================================================= */
+
+/* Make the popup a comfortable, fixed size so it doesn't look broken. */
+body {
+  width: 300px;
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #ffffff;
+  color: #202124;
+}
+
+.popup-container {
+  padding: 16px;
+}
+
+h1 {
+  font-size: 16px;
+  margin: 0 0 4px 0;
+  color: #1a73e8; /* Google-blue accent color, used throughout */
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #5f6368;
+  margin: 0 0 16px 0;
+  line-height: 1.4;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+/* The password-type input box where the user pastes their API key. */
+#api-key-input {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box; /* keeps padding from making the box overflow */
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+#api-key-input:focus {
+  outline: none;
+  border-color: #1a73e8;
+}
+
+/* The "Save Key" button. */
+#save-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #1a73e8;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#save-button:hover {
+  background-color: #1558b8;
+}
+
+/* Status text (e.g. "Saved!" or an error). Color is changed dynamically
+   by popup.js using the .success / .error classes below. */
+.status {
+  font-size: 12px;
+  min-height: 16px; /* reserves space so layout doesn't jump when text appears */
+  margin: 10px 0 0 0;
+  text-align: center;
+}
+
+.status.success {
+  color: #188038; /* green */
+}
+
+.status.error {
+  color: #d93025; /* red */
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e8eaed;
+  margin: 16px 0;
+}
+
+.help-text {
+  font-size: 11px;
+  color: #5f6368;
+  text-align: center;
+  margin: 0;
+}
+
+.help-text a {
+  color: #1a73e8;
+  text-decoration: none;
+}
+
+.help-text a:hover {
+  text-decoration: underline;
+}
+
+/* PREMIUM MODE (COMMENTED OUT FOR NOW) - styling for the future tone
+   selector dropdown. Safe to leave here even while unused. */
+.premium-section {
+  margin-top: 16px;
+}
+
+#tone-select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  font-size: 13px;
+}

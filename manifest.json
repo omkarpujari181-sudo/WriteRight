@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Rephrase to English",
+  "version": "1.0.1",
+  "description": "Select text typed in any Indian language (or phonetic/mixed spelling) on any website, right-click, and instantly rephrase it into clear English.",
+
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "<all_urls>",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Rephrase to English - Settings"
+  }
+}

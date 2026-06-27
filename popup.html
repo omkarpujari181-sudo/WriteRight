@@ -1,0 +1,79 @@
+<!--
+  =============================================================================
+  FILE: popup.html
+
+  WHAT THIS FILE DOES:
+  This is the small window that pops up when the user clicks the
+  extension icon in Chrome's toolbar. It lets the user paste their
+  Gemini API key (and optional endpoint/model overrides) for rephrasing.
+
+  WHY IT EXISTS:
+  We never hardcode secrets in extension code. Each user provides their
+  own API key, which is stored privately using chrome.storage.sync.
+
+  HOW IT INTERACTS WITH OTHER FILES:
+  - manifest.json: tells Chrome to show this file as the popup.
+  - styles.css: provides visual styling.
+  - popup.js: validates and saves the settings.
+  =============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rephrase to English - Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="popup-container">
+      <h1>Rephrase to English</h1>
+      <p class="subtitle">
+        Configure Gemini AI settings below.
+      </p>
+
+      <label for="api-key-input">Gemini API Key</label>
+      <input
+        type="password"
+        id="api-key-input"
+        placeholder="AIza..."
+        autocomplete="off"
+      />
+
+      <label for="api-endpoint-input">API Endpoint</label>
+      <input
+        type="text"
+        id="api-endpoint-input"
+        placeholder="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+        autocomplete="off"
+      />
+
+      <label for="api-model-input">Model</label>
+      <input
+        type="text"
+        id="api-model-input"
+        placeholder="gemini-2.0-flash"
+        autocomplete="off"
+      />
+
+      <button id="save-button">Save Settings</button>
+
+      <p id="status-message" class="status"></p>
+
+      <hr />
+
+      <p class="help-text">
+        Need a key?
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">
+          Create a Gemini API key
+        </a>
+      </p>
+
+      <p class="help-text">
+        If your company blocks this endpoint, enter another company-approved
+        Gemini-compatible endpoint URL.
+      </p>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
